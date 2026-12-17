@@ -1,0 +1,242 @@
+<!DOCTYPE html><html><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muslim Marriage Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=El+Messiri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'El Messiri',serif;color:#12352a;background:#0b3b2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23c9a24b' stroke-opacity='.22'%3E%3Cpath d='M15 15h30v30H15zM30 9l21 21-21 21L9 30z'/%3E%3C/svg%3E")}
+main{max-width:640px;margin:auto;padding:16px}
+header{position:sticky;top:0;z-index:5;background:#0f4c3a;color:#f3dc9b;text-align:center;padding:10px 6px 4px;line-height:1.25;border-bottom:2px solid #c9a24b;box-shadow:0 2px 8px #0006}
+.ar{font-family:Amiri,serif;font-size:14px;line-height:2;direction:rtl}
+h1{margin:0;font-size:16px;line-height:1.25}
+header p{display:inline-block;margin:0 5px;font-size:11px}
+input,textarea{scroll-margin-top:100px}
+textarea{resize:none;overflow:hidden}
+input.done,textarea.done,textarea.done[readonly]{background:#d5f0dc;border-color:#1f8a4c}
+form{background:#fdfbf3;padding:14px;border:3px double #c9a24b;border-radius:14px}
+fieldset{border:1px solid #c9a24b;border-radius:10px;margin:0 0 16px;padding:12px}
+legend{color:#0f4c3a;font-weight:700;font-size:19px;padding:0 8px}
+label{display:block;margin:8px 0 3px}
+input,textarea{width:100%;font:16px system-ui,sans-serif;padding:10px;border:1px solid #9bb3a6;border-radius:8px;background:#fff;color:#12352a}
+input:focus,textarea:focus{outline:3px solid #c9a24b}
+textarea[readonly]{background:#eaf1ec}
+.same{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.same label{margin:4px 0}.same label[hidden]{display:none}.same input{width:auto;accent-color:#0f4c3a;margin-right:4px}
+.date{display:flex;gap:6px}
+.cal{position:relative;flex:0 0 48px;display:grid;place-items:center;border:1px solid #9bb3a6;border-radius:8px;font-size:22px}
+.cal input{position:absolute;inset:0;opacity:0;height:100%}
+.cal input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+#words{font-weight:700;color:#0f4c3a;margin-top:6px}
+button{width:100%;font:700 20px 'El Messiri',serif;padding:13px;background:#0f4c3a;color:#f3dc9b;border:2px solid #c9a24b;border-radius:30px}
+button:disabled{opacity:.6}
+#msg{text-align:center;margin-top:10px}a{color:#0f4c3a;font-weight:700;margin:0 8px}
+.photo{margin:10px 0}.photo>input{padding:8px}
+.photo{text-align:center}.photo>label{font-weight:700}
+.pv{margin-top:8px}.pv[hidden]{display:none}
+.pv img{display:block;margin:0 auto 6px;max-width:100px;max-height:120px;border:3px solid #c9a24b;border-radius:8px}
+.pv button,.act button{width:auto;font-size:15px;padding:7px 14px;margin:3px}
+.err{color:#a11;font-size:14px}
+dialog{border:2px solid #c9a24b;border-radius:14px;padding:14px;width:min(94vw,380px);background:#fdfbf3;color:#12352a;text-align:center}
+dialog::backdrop{background:#000b}
+#wrap{position:relative;display:inline-block;overflow:hidden;touch-action:none;user-select:none;line-height:0}
+#cv{max-width:100%;max-height:55vh}
+#box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px #0009;cursor:move}
+#box i{position:absolute;width:32px;height:32px;transform:translate(-50%,-50%)}
+#box i::after{content:'';position:absolute;inset:9px;background:#c9a24b;border:2px solid #fff;border-radius:50%}
+input[name],textarea{text-transform:uppercase}
+select{width:100%;font:16px system-ui,sans-serif;padding:10px;border:1px solid #9bb3a6;border-radius:8px;background:#fff;color:#12352a}
+select.done{background:#d5f0dc;border-color:#1f8a4c}
+.dd{position:relative;margin-top:8px}
+.dd select{position:absolute;left:50%;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.dd summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:10px 14px;font:16px system-ui,sans-serif;background:#fff;border:1px solid #9bb3a6;border-radius:8px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:'▼';color:#c9a24b}.dd details[open] summary::after{content:'▲'}
+.dd select.done+details summary{background:#d5f0dc;border-color:#1f8a4c}
+.dd .opts{margin-top:4px;padding:6px;background:#0f4c3a;border:2px solid #c9a24b;border-radius:12px}
+.dd .opts button{display:block;margin:4px 0;font-size:17px;padding:8px;border-width:1px}
+.dd .opts button:hover,.dd .opts button.on{background:#c9a24b;color:#0b3b2e}
+fieldset{min-width:0}
+/* tablet */
+@media (min-width:700px){
+ main{max-width:860px;padding:22px}form{padding:22px}
+ header{padding:12px 10px 8px}.ar{font-size:19px}h1{font-size:24px}header p{font-size:14px}
+ fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;align-items:start}
+ fieldset>label,fieldset>.same,fieldset>.photo{grid-column:1/-1}
+ fieldset>label:nth-of-type(-n+2){grid-column:auto}
+ fieldset>label:only-of-type{grid-column:1/-1}
+ button#b{display:block;max-width:360px;margin:auto}
+}
+/* computer */
+@media (min-width:1100px){
+ main{max-width:1200px}
+ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ form>fieldset:nth-of-type(1),form>fieldset:nth-of-type(n+4),form>#b,form>#msg{grid-column:1/-1}
+ input,textarea{scroll-margin-top:130px}
+}
+.req{color:#c62828;font-weight:700;margin-left:3px}
+.opt{font-weight:400;font-style:italic;color:#6b7c74}
+.wit h3{margin:4px 0 0;font-size:16px;color:#0f4c3a;border-bottom:1px dashed #c9a24b}
+.wit+.wit{margin-top:18px}
+@media (min-width:700px){
+ .wit{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
+ .wit>*{grid-column:1/-1}.wit>label:nth-of-type(-n+2){grid-column:auto}
+}
+@media (min-width:1100px){.wit{grid-column:auto}.wit+.wit{margin-top:0}}
+/* phone-charging style bar */
+#prog{position:relative;height:16px;margin:6px -6px -4px;overflow:hidden;background:#06241b;border-top:1px solid #c9a24b;border-bottom:1px solid #c9a24b}
+#prog i{position:absolute;left:0;top:0;bottom:0;width:0;overflow:hidden;background:linear-gradient(180deg,#6fe39a,#22a95c 55%,#127a41);transition:width .9s ease}
+#prog i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%);animation:charge 1.6s linear infinite}
+@keyframes charge{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#prog b{position:absolute;inset:0;font:700 11px/14px system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+@media (prefers-reduced-motion:reduce){#prog i::after{animation:none}}
+input,textarea{scroll-margin-top:150px}
+</style></head><body><header><div class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><h1>Muslim Marriage Registration</h1><p>For Old Certificate</p><p>Registrar : Sekh Sirajul Islam</p><div id="prog" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100"><i></i><b>0%</b></div></header><main>
+
+<form id="f"></form></main>
+<script>
+// Paste your Apps Script web app link (ends with /exec) here
+const API_URL='https://script.google.com/macros/s/AKfycby8NJg8CbsHCOMIKlKIfJQecfqLcyS-zY0f5AlMv1by_Psf4niOTOI-9UTfQ2dWC2RI/exec';
+const f=document.getElementById('f');
+const ADDR=[['HUSBAND PERMANENT ADDRESS','Husband permanent'],['HUSBAND PRESENT ADDRESS','Husband present'],['WIFE PERMANENT ADDRESS','Wife permanent'],['WIFE PRESENT ADDRESS','Wife present'],['WAKIL ADDRESS','Wakil'],['WITNESS 1 ADDRESS','Witness 1'],['WITNESS 2 ADDRESS','Witness 2']];
+const inp=(k,l)=>`<label>${l}<input name="${k}" required></label>`;
+function addr(k){const i=ADDR.findIndex(a=>a[0]===k);
+ return `<label>${ADDR[i][1]} address<textarea name="${k}" rows="1" required></textarea></label><div class="same">`+
+ ADDR.slice(0,i).map((a,j)=>`<label><input type="checkbox" data-t="${k}" data-s="${a[0]}">Same as ${a[1].toLowerCase()}</label>`).join('')+'</div>';}
+const set=(t,h)=>`<fieldset><legend>${t}</legend>${h}</fieldset>`;
+const person=(p,l)=>inp(p+' NAME',l+' name')+inp(p+" FATHER'S NAME","Father's name");
+const photo=(id,l)=>`<div class="photo"><label for="${id}">${l} photo (JPG, max 10 MB) <span class="opt">(Optional)</span></label><input type="file" accept="image/jpeg,.jpg,.jpeg" id="${id}"><div class="err" id="${id}-err"></div><div class="pv" id="${id}-pv" hidden><img alt="${l} photo preview"><div><button type="button" data-edit="${id}">Crop again</button><button type="button" data-del="${id}">Remove</button></div></div></div>`;
+const date=(k,l)=>`<div><label>${l}</label><div class="date"><input name="${k}" placeholder="DD/MM/YYYY" pattern="\\d{2}/\\d{2}/\\d{4}" inputmode="numeric" maxlength="10" required aria-label="${l}"><span class="cal">📅<input type="date" data-d="${k}" aria-label="${l} calendar"></span></div></div>`;
+f.innerHTML=set('Registration Details',inp('MEMO NO','Memo no')+date('DATE OF REGISTRATION','Date of registration')+date('DATE OF MARRIAGE','Date of marriage'))
++set('Bridegroom',person('HUSBAND','Husband')+addr(ADDR[0][0])+addr(ADDR[1][0])+photo('hp','Husband'))
++set('Bride',person('WIFE','Wife')+addr(ADDR[2][0])+addr(ADDR[3][0])+photo('wp','Wife'))
++set('Wakil',person('WAKIL','Wakil')+addr(ADDR[4][0]))
++set('Witness',[1,2].map(n=>`<div class="wit"><h3>Witness ${n}</h3>${person('WITNESS '+n,'Witness')+addr(ADDR[4+n][0])}</div>`).join(''))
++set('Mohar Details','<div><label>Amount of mohar (Rs)<input name="AMOUNT OF MOHAR" inputmode="numeric" pattern="[1-9][0-9]{0,8}" maxlength="9" required></label><div id="words"></div></div><div class="dd"><div>Mohar paid or due</div><select name="MOHAR PAID OR DUE" required tabindex="-1" aria-hidden="true"><option value=""></option><option>PAID</option><option>DUE</option><option>PARTLY PAID</option></select><details><summary>Select</summary><div class="opts"><button type="button" data-v="PAID">PAID</button><button type="button" data-v="DUE">DUE</button><button type="button" data-v="PARTLY PAID">PARTLY PAID</button></div></details></div>')
++'<button id="b">Create certificate</button><div id="msg" role="status"></div>';
+
+const ONES=' ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN SEVENTEEN EIGHTEEN NINETEEN'.split(' ');
+const TENS='  TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY'.split(' ');
+const two=n=>n<20?ONES[n]:TENS[n/10|0]+(n%10?' '+ONES[n%10]:'');
+function words(n){const out=[];
+ for(const [v,w] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[100,'HUNDRED']]){const q=Math.floor(n/v);if(q){out.push(words(q),w);n%=v;}}
+ if(n){if(out.length)out.push('AND');out.push(two(n));}
+ return out.join(' ');}
+const mohar=v=>/^[1-9]\d{0,8}$/.test(v)?`${v} (${words(+v)} RUPEES ONLY)`:'';
+
+// Show a tick option only after that address is filled in
+function sync(){
+ ADDR.forEach(([k],i)=>{
+  const el=f.elements[k],seen=new Set();
+  ADDR.slice(0,i).forEach(([s,label],j)=>{
+   const c=f.querySelector(`[data-t="${k}"][data-s="${s}"]`),v=f.elements[s].value.trim();
+   if(!v)c.checked=false;
+   const show=c.checked||(v&&!seen.has(v));
+   if(v)seen.add(v);
+   c.parentNode.hidden=!show;
+   c.nextSibling.textContent=`Same as ${label.toLowerCase()} address`;
+  });
+  const c=f.querySelector(`[data-t="${k}"]:checked`);
+  el.readOnly=!!c;if(c)el.value=f.elements[c.dataset.s].value;
+ });
+ paint();
+}
+// Grow boxes to fit, and change colour once filled
+function paint(){
+ // overall progress: required questions answered
+ const req=[...f.querySelectorAll('[name][required]')],n=req.filter(el=>el.value.trim()!==''&&(el.readOnly||el.checkValidity())).length;
+ const pc=req.length?Math.floor(n*100/req.length):0,pg=document.getElementById('prog');
+ pg.querySelector('i').style.width=pc+'%';pg.querySelector('b').textContent=pc+'%';pg.setAttribute('aria-valuenow',pc);
+ f.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px';});
+ f.querySelectorAll('input[name],textarea,select').forEach(el=>el.classList.toggle('done',!!(el.value.trim()!==''&&el.checkValidity()||el.readOnly&&el.value)));
+}
+addEventListener('resize',paint);document.fonts.ready.then(paint);
+sync();
+// Themed dropdown for Paid / Due
+const dd=f.querySelector('.dd'),sel=dd.querySelector('select'),det=dd.querySelector('details');
+const ddShow=()=>{det.firstElementChild.textContent=sel.value||'Select';det.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value));};
+det.addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;sel.value=v;det.open=false;ddShow();paint();});
+sel.addEventListener('invalid',()=>det.open=true);
+f.addEventListener('reset',()=>setTimeout(()=>{ddShow();paint();}));
+document.addEventListener('click',e=>{if(!dd.contains(e.target))det.open=false;});
+
+// Red star on every required question
+f.querySelectorAll('[name][required]').forEach(el=>{
+ const star='<span class="req" aria-hidden="true">*</span>';
+ const d=el.closest('.date'),dd=el.closest('.dd');
+ if(d)d.previousElementSibling.insertAdjacentHTML('beforeend',star);
+ else if(dd)dd.firstElementChild.insertAdjacentHTML('beforeend',star);
+ else el.insertAdjacentHTML('beforebegin',star);
+});
+
+// Answers in capitals
+f.querySelectorAll('input[name],textarea').forEach(el=>el.setAttribute('autocapitalize','characters'));
+f.addEventListener('change',e=>{const x=e.target;if(x.name){x.value=x.value.trim().toUpperCase();sync();}});
+f.addEventListener('input',e=>{const x=e.target;
+ if(x.dataset.t&&x.checked)f.querySelectorAll(`[data-t="${x.dataset.t}"]`).forEach(c=>c.checked=c===x);
+ if(x.dataset.t&&!x.checked)f.elements[x.dataset.t].value='';
+ if(x.dataset.d&&x.value)f.elements[x.dataset.d].value=x.value.split('-').reverse().join('/');
+ if(x.placeholder==='DD/MM/YYYY'){const n=x.value.replace(/\D/g,'').slice(0,8);x.value=[n.slice(0,2),n.slice(2,4),n.slice(4)].filter(Boolean).join('/');}
+ sync();document.getElementById('words').textContent=mohar(f.elements['AMOUNT OF MOHAR'].value);});
+
+// Photo: upload, free crop, preview
+const HANDLES=[['nw',0,0],['n',50,0],['ne',100,0],['e',100,50],['se',100,100],['s',50,100],['sw',0,100],['w',0,50]];
+document.body.insertAdjacentHTML('beforeend','<dialog id="dlg"><b>Crop photo</b><p style="margin:4px 0 10px;font-size:13px">Drag the dots to resize, drag inside to move</p><div id="wrap"><canvas id="cv"></canvas><div id="box">'+HANDLES.map(([d,x,y])=>`<i data-h="${d}" style="left:${x}%;top:${y}%;cursor:${d}-resize"></i>`).join('')+'</div></div><div class="act"><button type="button" id="rot">⟳ Rotate</button><button type="button" id="no">Cancel</button><button type="button" id="ok">OK</button></div></dialog>');
+const $=id=>document.getElementById(id),dlg=$('dlg'),cv=$('cv'),box=$('box');
+const PH={};let cur,src,r,drag;
+// photo frame on the certificate: 44.45 x 54.5 pt
+const RATIO=44.45/54.5;
+const full=c=>{let w=.9,h=w*c.width/RATIO/c.height;if(h>.9){h=.9;w=h*c.height*RATIO/c.width;}return {x:(1-w)/2,y:(1-h)/2,w,h};};
+const place=()=>Object.assign(box.style,{left:r.x*100+'%',top:r.y*100+'%',width:r.w*100+'%',height:r.h*100+'%'});
+function paintCrop(){cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);place();}
+function openCrop(id,p){cur=id;src=p.src;r={...p.r};paintCrop();dlg.showModal();}
+function load(id,file){
+ const err=$(id+'-err');err.textContent='';
+ if(!/\.jpe?g$/i.test(file.name)&&file.type!=='image/jpeg')return err.textContent='Please choose a JPG photo.';
+ if(file.size>10*1024*1024)return err.textContent='Photo is larger than 10 MB.';
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  openCrop(id,{src:c,r:full(c)});};
+ img.onerror=()=>{URL.revokeObjectURL(url);err.textContent='Could not read this photo.';};
+ img.src=url;
+}
+function show(id){const pv=$(id+'-pv'),p=PH[id];pv.hidden=!p;if(p)pv.querySelector('img').src=p.data;}
+function drop(id){delete PH[id];$(id).value='';$(id+'-err').textContent='';show(id);}
+['hp','wp'].forEach(id=>$(id).addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(file)load(id,file);}));
+f.addEventListener('click',e=>{const d=e.target.dataset;if(d.edit)openCrop(d.edit,PH[d.edit]);if(d.del)drop(d.del);});
+box.onpointerdown=e=>{e.preventDefault();drag={h:e.target.dataset.h||'',px:e.clientX,py:e.clientY,s:{...r}};box.setPointerCapture(e.pointerId);};
+box.onpointermove=e=>{if(!drag)return;
+ const dx=(e.clientX-drag.px)/cv.clientWidth,dy=(e.clientY-drag.py)/cv.clientHeight,{h,s}=drag;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),MIN=.12;
+ let x1=s.x,y1=s.y,x2=s.x+s.w,y2=s.y+s.h;
+ if(!h){x1=clamp(s.x+dx,0,1-s.w);y1=clamp(s.y+dy,0,1-s.h);x2=x1+s.w;y2=y1+s.h;}
+ if(h.includes('w'))x1=clamp(x1+dx,0,x2-MIN);
+ if(h.includes('e'))x2=clamp(x2+dx,x1+MIN,1);
+ if(h.includes('n'))y1=clamp(y1+dy,0,y2-MIN);
+ if(h.includes('s'))y2=clamp(y2+dy,y1+MIN,1);
+ r={x:x1,y:y1,w:x2-x1,h:y2-y1};place();};
+box.onpointerup=box.onpointercancel=()=>drag=null;
+$('rot').onclick=()=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=src.height;c.height=src.width;g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(src,0,0);src=c;r=full(c);paintCrop();};
+$('ok').onclick=()=>{const w=r.w*src.width,h=r.h*src.height,o=document.createElement('canvas'),g=o.getContext('2d');
+ o.width=489;o.height=600;g.fillStyle='#fff';g.fillRect(0,0,489,600);
+ const k=Math.min(489/w,600/h);
+ g.drawImage(src,r.x*src.width,r.y*src.height,w,h,(489-w*k)/2,(600-h*k)/2,w*k,h*k);
+ PH[cur]={src,r,data:o.toDataURL('image/jpeg',.9)};show(cur);dlg.close();};
+$('no').onclick=()=>dlg.close();
+
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const b=document.getElementById('b'),msg=document.getElementById('msg');b.disabled=true;msg.textContent='Creating certificate…';
+ const fail=err=>{b.disabled=false;msg.textContent='Failed: '+err.message;};
+ try{
+  const tags={};f.querySelectorAll('[name]').forEach(el=>tags[el.name]=el.value.trim().toUpperCase());
+  tags['AMOUNT OF MOHAR']=mohar(tags['AMOUNT OF MOHAR']);
+  const data={tags,husbandPhoto:PH.hp?PH.hp.data:'',wifePhoto:PH.wp?PH.wp.data:''};
+  if(!API_URL.startsWith('https://'))throw new Error('Backend link is not set yet.');
+  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  const r=await res.json();
+  if(!r.ok)throw new Error(r.error);
+  f.reset();drop('hp');drop('wp');sync();document.getElementById('words').textContent='';b.disabled=false;
+  msg.innerHTML=`Certificate saved.<br><a href="${r.url}" target="_blank">Open slide</a><a href="${r.pdf}" target="_blank">PDF download</a>`;
+ }catch(err){fail(err);}
+});
+</script></body></html>
