@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate of Marriage</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#14185a}
+.toolbar{text-align:center;padding:10px}
+.toolbar button{padding:8px 22px;font-size:15px;cursor:pointer}
+.page{width:297mm;height:210mm;margin:0 auto 20px;background:#fff;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* outer maroon line + green floral band + inner maroon line */
+.frame{position:absolute;inset:2.5mm;border:1.2mm solid #a3123a;padding:1.8mm;background:#fff}
+.band{width:100%;height:100%;padding:4.2mm;
+ background:
+  radial-gradient(circle,#c8102e 0 1.1px,transparent 1.4px) 0 0/9px 9px,
+  radial-gradient(circle,#fff 0 1.3px,transparent 1.6px) 4.5px 4.5px/9px 9px,
+  repeating-linear-gradient(90deg,#2e8b3d 0 4px,#1f6f2e 4px 8px);}
+.inner{width:100%;height:100%;background:#fff;border:.8mm solid #a3123a;position:relative;padding:3mm 6mm;overflow:hidden}
+.memo{font-weight:bold;font-size:17.5px;color:#14185a;display:flex;align-items:baseline}
+.memo span{font-size:13px;color:#555;margin-left:8px}
+.head{text-align:center;line-height:1.15;margin-top:-6px}
+.h1{font:bold 36px "Times New Roman",Times,serif;color:#0a0af0}
+.h2{font:bold 33px Arial,sans-serif;color:#c8102e}
+.h3{font:bold 21px Arial,sans-serif;color:#1b7a1b}
+.h4{font:bold 16.5px Arial,sans-serif;color:#14185a}
+.intro{font:italic 500 19px Kalam,Lora,Georgia,serif;color:#c8102e;margin:6px 0 12px;line-height:1.35}
+.row{display:flex;align-items:baseline;margin:7px 0;font-size:17.5px;font-weight:bold;position:relative;white-space:nowrap}
+.row .lb{flex:none}
+.row .v{flex:1;border-bottom:1.5px solid #14185a;margin-left:8px;font-size:13px;color:#555;padding-bottom:1px;white-space:normal}
+.row.nl .v{border:0}
+.blue{color:#1f7fd0;font-weight:bold}
+.det{font-size:12.5px;color:#555;font-weight:bold;margin:1px 0 1px 6mm}
+.det .blue{font-size:12.5px}
+.wl{display:inline-block;width:64mm;flex:none}
+.sm{font-size:12.5px;color:#555;font-weight:bold;margin-left:8px;white-space:normal}
+.sm .blue{font-size:12.5px}
+.sig{position:absolute;right:14mm;bottom:14mm;text-align:center;color:#1b7a1b;font-weight:bold;font-size:17px;line-height:1.5}
+.sig .line{display:inline-block;width:32mm;border-bottom:1.5px solid #14185a;margin-left:8px}
+.dates{width:112mm}
+@media print{body{background:#fff}.toolbar{display:none}.page{margin:0}}
+@media print{.page{zoom:1!important}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
+<div class="page"><div class="frame"><div class="band"><div class="inner">
+
+<div class="memo"><b>Memo No:-</b><span>&lt;&lt;MEMO NO&gt;&gt;</span></div>
+<div class="head">
+<div class="h1">GOVERNMENT OF WEST BENGAL</div>
+<div class="h2">CERTIFICATE OF MARRIAGE</div>
+<div class="h3">MUSLIM MARRIAGE REGISTRAR &amp; KAZI OFFICE</div>
+<div class="h4">P.S- HAROA, DIST.- NORTH 24 PARGANAS. (W.B)</div>
+</div>
+<div class="intro">I have the pleasure to certify that a marriage has been duly solemmsed &nbsp;and &nbsp;registered according to &nbsp;the &nbsp;Islamic rites and Customs under Muhamedan law with following details.</div>
+
+<div class="row"><span class="lb">Name of the bridegroom</span><span class="v">&lt;&lt;HUSBAND NAME&gt;&gt; <span class="blue">S/o</span> &lt;&lt;HUSBAND FATHER’S NAME&gt;&gt;</span></div>
+<div class="row"><span class="lb">Present &nbsp;Address</span><span class="v">&lt;&lt;HUSBAND PRESENT ADDRESS&gt;&gt;</span></div>
+<div class="row"><span class="lb">Permanent Address</span><span class="v">&lt;&lt;HUSBAND PERMANENT ADDRESS&gt;&gt;</span></div>
+<div class="row"><span class="lb">Name of the bride</span><span class="v">&lt;&lt;WIFE NAME&gt;&gt; <span class="blue">D/o</span> &lt;&lt;WIFE FATHER’S NAME&gt;&gt;</span></div>
+<div class="row"><span class="lb">Present Address</span><span class="v">&lt;&lt;WIFE PRESENT ADDRESS&gt;&gt;</span></div>
+<div class="row"><span class="lb">Permanent Address</span><span class="v">&lt;&lt;WIFE PERMANENT ADDRESS&gt;&gt;</span></div>
+<div class="row nl" style="margin:5px 0 0"><span class="blue">Proposer oy the bride :-</span></div>
+<div class="det">&lt;&lt;WAKIL NAME&gt;&gt; <span class="blue">S/o</span> &lt;&lt;WAKIL FATHER’S NAME&gt;&gt; <span class="blue">ADDRESS :</span> &lt;&lt;WAKIL ADDRESS&gt;&gt;</div>
+<div class="row nl" style="margin:5px 0 0"><span class="blue">Name of the Witness :-</span></div>
+<div class="det"><span class="blue">1)</span> &lt;&lt;WITNESS 1 NAME&gt;&gt; <span class="blue">S/o</span> &lt;&lt;WITNESS 1 FATHER’S NAME&gt;&gt; <span class="blue">ADDRESS :</span> &lt;&lt;WITNESS 1 ADDRESS&gt;&gt;</div>
+<div class="det"><span class="blue">II)</span> &lt;&lt;WITNESS 2 NAME&gt;&gt; <span class="blue">S/o</span> &lt;&lt;WITNESS 2 FATHER’S NAME&gt;&gt; <span class="blue">ADDRESS :</span> &lt;&lt;WITNESS 2 ADDRESS&gt;&gt;</div>
+
+<div class="row" style="margin-top:16px"><span class="lb">Amount of Dower Rs</span><span class="v">&lt;&lt;AMOUNT OF MOHAR&gt;&gt; &lt;&lt;MOHAR PAID OR DUE&gt;&gt;</span></div>
+<div class="row">Consideration :- No Consideration / The husband will pay Rs<span class="v"></span>&nbsp;only.</div>
+<div class="row" style="padding-left:20mm">by cash to the divorcee along with other claims. Under Muhamedan law, if the husband divorces the wife in future.</div>
+
+<div class="dates">
+<div class="row"><span class="lb">Date of Marriage</span><span class="v">&lt;&lt;DATE OF MARRIAGE&gt;&gt;</span></div>
+<div class="row"><span class="lb">Date of Registration</span><span class="v">&lt;&lt;DATE OF REGISTRATION&gt;&gt;</span></div>
+</div>
+<div class="row" style="margin-top:4px">I wish them happy and prosperius Conjugal Life.</div>
+<div class="sig">Signature of M.M. Registrar &amp; Kazi<br>Date<span class="line"></span></div>
+</div></div></div></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,doc,addDoc,setDoc,getDoc,getDocs,deleteDoc,query,where} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+// ====== SAME FIREBASE CONFIG as index.html ======
+const cfg={apiKey:'AIzaSyCldX0017aLRSXcopu-vGOY3WvDm3LHAIY',authDomain:'mmrwb-610a9.firebaseapp.com',projectId:'mmrwb-610a9',storageBucket:'mmrwb-610a9.firebasestorage.app',messagingSenderId:'1099435650941',appId:'1:1099435650941:web:133f323b3200b66ac46614'};
+const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
+const DB={onAuth:cb=>onAuthStateChanged(auth,u=>cb(!!u)),get:async id=>{const d=await getDoc(doc(fs,'marriages',id));return d.exists()?d.data():null;}};
+
+const id=new URLSearchParams(location.search).get('id'),box=document.querySelector('.inner');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pg=document.querySelector('.page'),fit=()=>pg.style.zoom=Math.min(1,(innerWidth-16)/1123);fit();addEventListener('resize',fit);
+const fail=m=>box.innerHTML='<p style="font:20px Arial;padding:20px;color:#a11">'+m+'</p>';
+DB.onAuth(async ok=>{
+ if(!ok)return fail('Please login first from the main page, then open the certificate again.');
+ if(!id)return fail('No certificate selected.');
+ try{const r=await DB.get(id);if(!r)return fail('Certificate not found.');
+  const t=r.tags||{};
+  box.innerHTML=box.innerHTML.replace(/&lt;&lt;(.+?)&gt;&gt;/g,(m,k)=>esc(t[k.replace(/’/g,"'")]||''));
+  document.title=r.names||'Certificate of Marriage';
+ }catch(x){fail(esc(x.message));}
+});
+</script>
+</body>
+</html>

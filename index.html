@@ -1,51 +1,38 @@
-<!DOCTYPE html><html><head><base target="_top"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muslim Marriage Registration</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=El+Messiri:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'El Messiri',serif;color:#12352a;background:#0b3b2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23c9a24b' stroke-opacity='.22'%3E%3Cpath d='M15 15h30v30H15zM30 9l21 21-21 21L9 30z'/%3E%3C/svg%3E")}
-main{max-width:640px;margin:auto;padding:16px}
-header{position:sticky;top:0;z-index:5;background:#0f4c3a;color:#f3dc9b;text-align:center;padding:10px 6px 4px;line-height:1.25;border-bottom:2px solid #c9a24b;box-shadow:0 2px 8px #0006}
+body{min-height:100vh;display:flex;flex-direction:column}
+footer{text-align:center;color:#f3dc9b;font-size:clamp(12px,3.2vw,14px);padding:14px 10px calc(14px + env(safe-area-inset-bottom));border-top:2px solid #c9a24b;background:#0f4c3a}
+main{flex:1 0 auto;width:100%;max-width:640px;margin:auto;padding:clamp(8px,3vw,16px)}
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+header{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:#0f4c3a;color:#f3dc9b;text-align:center;padding:calc(8px + env(safe-area-inset-top)) max(66px,env(safe-area-inset-right)) 4px max(66px,env(safe-area-inset-left));line-height:1.25;border-bottom:2px solid #c9a24b;box-shadow:0 2px 8px #0006}
 .ar{font-family:Amiri,serif;font-size:14px;line-height:2;direction:rtl}
-h1{margin:0;font-size:16px;line-height:1.25}
-header p{display:inline-block;margin:0 5px;font-size:11px}
-input,textarea{scroll-margin-top:100px}
-textarea{resize:none;overflow:hidden}
-input.done,textarea.done,textarea.done[readonly]{background:#d5f0dc;border-color:#1f8a4c}
-form{background:#fdfbf3;padding:14px;border:3px double #c9a24b;border-radius:14px}
-fieldset{border:1px solid #c9a24b;border-radius:10px;margin:0 0 16px;padding:12px}
-legend{color:#0f4c3a;font-weight:700;font-size:19px;padding:0 8px}
-label{display:block;margin:8px 0 3px}
-input,textarea{width:100%;font:16px system-ui,sans-serif;padding:10px;border:1px solid #9bb3a6;border-radius:8px;background:#fff;color:#12352a}
-input:focus,textarea:focus{outline:3px solid #c9a24b}
-textarea[readonly]{background:#eaf1ec}
-.same{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
-.same label{margin:4px 0}.same label[hidden]{display:none}.same input{width:auto;accent-color:#0f4c3a;margin-right:4px}
-.date{display:flex;gap:6px}
-.cal{position:relative;flex:0 0 48px;display:grid;place-items:center;border:1px solid #9bb3a6;border-radius:8px;font-size:22px}
-.cal input{position:absolute;inset:0;opacity:0;height:100%}
-.cal input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
-#words{font-weight:700;color:#0f4c3a;margin-top:6px}
-button{width:100%;font:700 20px 'El Messiri',serif;padding:13px;background:#0f4c3a;color:#f3dc9b;border:2px solid #c9a24b;border-radius:30px}
-button:disabled{opacity:.6}
-#msg{text-align:center;margin-top:10px}a{color:#0f4c3a;font-weight:700;margin:0 8px}
-.photo{margin:10px 0}.photo>input{padding:8px}
-.photo{text-align:center}.photo>label{font-weight:700}
-.pv{margin-top:8px}.pv[hidden]{display:none}
-.pv img{display:block;margin:0 auto 6px;max-width:100px;max-height:120px;border:3px solid #c9a24b;border-radius:8px}
-.pv button,.act button{width:auto;font-size:15px;padding:7px 14px;margin:3px}
-.err{color:#a11;font-size:14px}
-dialog{border:2px solid #c9a24b;border-radius:14px;padding:14px;width:min(94vw,380px);background:#fdfbf3;color:#12352a;text-align:center}
-dialog::backdrop{background:#000b}
-#wrap{position:relative;display:inline-block;overflow:hidden;touch-action:none;user-select:none;line-height:0}
-#cv{max-width:100%;max-height:55vh}
-#box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px #0009;cursor:move}
-#box i{position:absolute;width:32px;height:32px;transform:translate(-50%,-50%)}
-#box i::after{content:'';position:absolute;inset:9px;background:#c9a24b;border:2px solid #fff;border-radius:50%}
+h1{margin:0;font-size:clamp(15px,4.2vw,24px)}header p{display:inline-block;margin:0 5px;font-size:clamp(11px,2.8vw,14px)}
+#bar{position:absolute;right:max(8px,env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top))}#bar button{font-size:12px;padding:4px 10px}
+section{background:#fdfbf3;padding:clamp(10px,3vw,14px);border:3px double #c9a24b;border-radius:14px}
+section[hidden],[hidden]{display:none!important}
+button{font:700 17px 'El Messiri',serif;padding:10px 16px;background:#0f4c3a;color:#f3dc9b;border:2px solid #c9a24b;border-radius:30px;cursor:pointer}
+button:disabled{opacity:.6}button.red{background:#a11;color:#fff}button.back{font-size:14px;padding:6px 12px;margin-bottom:10px}
+.card{display:block;width:100%;margin:12px 0;padding:clamp(20px,6vw,30px) 10px;font-size:clamp(18px,5vw,24px);border-radius:16px}
+input,textarea,select{width:100%;font:16px system-ui,sans-serif;padding:10px;border:1px solid #9bb3a6;border-radius:8px;background:#fff;color:#12352a}
+input:focus,textarea:focus,select:focus{outline:3px solid #c9a24b}
+input,textarea{scroll-margin-top:150px}textarea{resize:none;overflow:hidden}
 input[name],textarea{text-transform:uppercase}
-select{width:100%;font:16px system-ui,sans-serif;padding:10px;border:1px solid #9bb3a6;border-radius:8px;background:#fff;color:#12352a}
-select.done{background:#d5f0dc;border-color:#1f8a4c}
+input.done,textarea.done,select.done{background:#d5f0dc;border-color:#1f8a4c}textarea[readonly]{background:#eaf1ec}
+.sec{border:1px solid #c9a24b;border-radius:10px;margin:0 0 10px;background:#fff;min-width:0}
+.sec[open]{border-width:2px;background:#fdfbf3}
+.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 12px;color:#0f4c3a;font-weight:700;font-size:19px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:'▼';margin-left:auto;color:#c9a24b;font-size:14px}.sec[open]>summary::after{content:'▲'}
+.sec>summary .cnt{font:700 12px system-ui,sans-serif;background:#eaf1ec;color:#5d6f66;border-radius:12px;padding:2px 8px}
+.sec.ok>summary .cnt{background:#d5f0dc;color:#1f8a4c}
+.fs{padding:0 12px 12px}
+label{display:block;margin:8px 0 3px}
+.same{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.same label{margin:4px 0}.same input{width:auto;accent-color:#0f4c3a;margin-right:4px}
 .dd{position:relative;margin-top:8px}
 .dd select{position:absolute;left:50%;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 .dd summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:10px 14px;font:16px system-ui,sans-serif;background:#fff;border:1px solid #9bb3a6;border-radius:8px}
@@ -53,190 +40,227 @@ select.done{background:#d5f0dc;border-color:#1f8a4c}
 .dd summary::after{content:'▼';color:#c9a24b}.dd details[open] summary::after{content:'▲'}
 .dd select.done+details summary{background:#d5f0dc;border-color:#1f8a4c}
 .dd .opts{margin-top:4px;padding:6px;background:#0f4c3a;border:2px solid #c9a24b;border-radius:12px}
-.dd .opts button{display:block;margin:4px 0;font-size:17px;padding:8px;border-width:1px}
+.dd .opts button{display:block;width:100%;margin:4px 0;font-size:17px;padding:8px;border-width:1px;text-align:center}
 .dd .opts button:hover,.dd .opts button.on{background:#c9a24b;color:#0b3b2e}
-fieldset{min-width:0}
-/* tablet */
-@media (min-width:700px){
- main{max-width:860px;padding:22px}form{padding:22px}
- header{padding:12px 10px 8px}.ar{font-size:19px}h1{font-size:24px}header p{font-size:14px}
- fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start;align-items:start}
- fieldset>label,fieldset>.same,fieldset>.photo{grid-column:1/-1}
- fieldset>label:nth-of-type(-n+2){grid-column:auto}
- fieldset>label:only-of-type{grid-column:1/-1}
- button#b{display:block;max-width:360px;margin:auto}
-}
-/* computer */
-@media (min-width:1100px){
- main{max-width:1200px}
- form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
- form>fieldset:nth-of-type(1),form>fieldset:nth-of-type(n+4),form>#b,form>#msg{grid-column:1/-1}
- input,textarea{scroll-margin-top:130px}
-}
+.date{display:flex;gap:6px}.cal{position:relative;flex:0 0 48px;display:grid;place-items:center;border:1px solid #9bb3a6;border-radius:8px;font-size:22px}
+.cal input{position:absolute;inset:0;opacity:0;height:100%}.cal input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+#words{font-weight:700;color:#0f4c3a;margin-top:6px}
 .req{color:#c62828;font-weight:700;margin-left:3px}
-.opt{font-weight:400;font-style:italic;color:#6b7c74}
-.wit h3{margin:4px 0 0;font-size:16px;color:#0f4c3a;border-bottom:1px dashed #c9a24b}
-.wit+.wit{margin-top:18px}
-@media (min-width:700px){
- .wit{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
- .wit>*{grid-column:1/-1}.wit>label:nth-of-type(-n+2){grid-column:auto}
-}
-@media (min-width:1100px){.wit{grid-column:auto}.wit+.wit{margin-top:0}}
-/* phone-charging style bar */
-#prog{position:relative;height:16px;margin:6px -6px -4px;overflow:hidden;background:#06241b;border-top:1px solid #c9a24b;border-bottom:1px solid #c9a24b}
-#prog i{position:absolute;left:0;top:0;bottom:0;width:0;overflow:hidden;background:linear-gradient(180deg,#6fe39a,#22a95c 55%,#127a41);transition:width .9s ease}
-#prog i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%);animation:charge 1.6s linear infinite}
-@keyframes charge{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.wit h3{margin:4px 0 0;font-size:16px;color:#0f4c3a;border-bottom:1px dashed #c9a24b}.wit+.wit{margin-top:18px}
+.tabs,.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tabs button,.acts button{flex:1}
+.tabs button:not(.on){background:#fff;color:#0f4c3a}.acts{margin-top:6px}
+#note{font-weight:700;color:#a35a00;margin-bottom:8px}#msg{text-align:center;margin-top:10px}#msg a{color:#0f4c3a;font-weight:700}
+.item>div:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.item{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;margin-bottom:8px;background:#fff;border:1px solid #c9a24b;border-radius:10px}
+.item small{display:block;color:#5d6f66;font-size:13px}.item .act{display:flex;gap:6px}.item .act button{font-size:14px;padding:6px 12px}
+.dots{position:relative}.dots>button{padding:2px 12px;font-size:22px}
+.menu{position:absolute;right:0;top:100%;z-index:4;min-width:150px;padding:6px;background:#0f4c3a;border:2px solid #c9a24b;border-radius:12px;box-shadow:0 4px 12px #0006}
+.menu button{display:block;width:100%;margin:3px 0;font-size:15px;padding:7px;text-align:left}
+.empty{text-align:center;color:#5d6f66}.err{color:#a11;margin-top:8px}
+#prog{position:relative;height:16px;margin:6px -6px -4px;overflow:hidden;background:#06241b;border-top:1px solid #c9a24b}
+#prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,#6fe39a,#22a95c 55%,#127a41);transition:width .6s}
 #prog b{position:absolute;inset:0;font:700 11px/14px system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
-@media (prefers-reduced-motion:reduce){#prog i::after{animation:none}}
-input,textarea{scroll-margin-top:150px}
-</style></head><body><header><div class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><h1>Muslim Marriage Registration</h1><p>For Old Certificate</p><p>Registrar : Sekh Sirajul Islam</p><div id="prog" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100"><i></i><b>0%</b></div></header><main>
+@media (min-width:700px){
+ main{max-width:860px;padding:22px}h1{font-size:24px}.ar{font-size:19px}header p{font-size:14px}
+ .fs,.wit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
+ .full,.wit,.fs>.same{grid-column:1/-1}.wit>*{grid-column:1/-1}.wit>label:nth-of-type(-n+2){grid-column:auto}
+}
+@media (min-width:1100px){main{max-width:1200px}}
+@media (max-width:420px){button{font-size:15px;padding:9px 12px}.tabs button,.acts button{flex:1 1 40%}.sec>summary{font-size:17px}}
+</style></head><body>
+<header><div id="bar" hidden><button id="lo">Logout</button></div><div class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><h1>Muslim Marriage Registration</h1><p>Registrar : Sekh Sirajul Islam</p>
+<div id="prog" hidden><i></i><b>0%</b></div></header>
+<main>
+<section id="login"><form id="lf"><h2 style="margin:0 0 6px;color:#0f4c3a">Login</h2>
+<label>Email ID<input type="email" id="em" required autocomplete="username"></label>
+<label>Password<input type="password" id="pw" required autocomplete="current-password"></label>
+<button style="width:100%;margin-top:14px">Login</button><p style="text-align:center;margin:12px 0 0"><a href="#" id="fp" style="color:#0f4c3a;font-weight:700">Forgot password?</a></p><div class="err" id="le"></div></form></section>
 
-<form id="f"></form></main>
-<script>
-// Paste your Apps Script web app link (ends with /exec) here
-const API_URL='https://script.google.com/macros/s/AKfycby8NJg8CbsHCOMIKlKIfJQecfqLcyS-zY0f5AlMv1by_Psf4niOTOI-9UTfQ2dWC2RI/exec';
-const f=document.getElementById('f');
+<section id="dash" hidden>
+<button class="card" data-a="new">📝 Marriage Registration</button>
+<button class="card" data-go="certs">📜 View Certificate</button>
+<button data-go="pwd" style="display:block;margin:18px auto 0">🔑 Change Password</button></section>
+
+<section id="pwd" hidden><button class="back" data-go="dash">← Dashboard</button><form id="pf"><h2 style="margin:0 0 6px;color:#0f4c3a">Change Password</h2>
+<label>Current password<input type="password" id="p0" required autocomplete="current-password"></label>
+<label>New password (min 6 characters)<input type="password" id="p1" required minlength="6" autocomplete="new-password"></label>
+<label>Confirm new password<input type="password" id="p2" required minlength="6" autocomplete="new-password"></label>
+<button style="width:100%;margin-top:14px">Change Password</button><div id="pm" style="margin-top:8px;text-align:center"></div></form></section>
+
+<section id="reg" hidden>
+<button class="back" data-go="dash">← Dashboard</button>
+<div class="tabs"><button id="tf" data-a="tf">📝 Form</button><button id="tp" data-a="tp">⏳ Pending (<span id="pc">0</span>)</button></div>
+<div id="pend" hidden></div>
+<div id="fw"><div id="note"></div><form id="f" novalidate></form>
+<div class="acts"><button type="button" id="clr" class="red">Clear</button><button type="button" id="sv">Save</button><button type="button" id="sb">Submit</button></div>
+<div id="msg" role="status"></div></div></section>
+
+<section id="certs" hidden>
+<button class="back" data-go="dash">← Dashboard</button>
+<input type="search" id="q" placeholder="Search by husband name or wife name (or both)" style="margin-bottom:10px">
+<div id="cl"></div></section>
+</main>
+<footer>Design &amp; Development by Pritam Mondal</footer>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,doc,addDoc,setDoc,getDoc,getDocs,deleteDoc,query,where} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+// ====== FIREBASE CONFIG: Firebase Console > Project settings > Your apps > Web app, copy values here ======
+const cfg={apiKey:'AIzaSyCldX0017aLRSXcopu-vGOY3WvDm3LHAIY',authDomain:'mmrwb-610a9.firebaseapp.com',projectId:'mmrwb-610a9',storageBucket:'mmrwb-610a9.firebasestorage.app',messagingSenderId:'1099435650941',appId:'1:1099435650941:web:133f323b3200b66ac46614'};
+const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app),C=collection(fs,'marriages');
+const DB={
+ login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+ logout:()=>signOut(auth),
+ reset:e=>sendPasswordResetEmail(auth,e),
+ async changePw(o,n){const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,o));await updatePassword(u,n);},
+ onAuth:cb=>onAuthStateChanged(auth,u=>cb(!!u)),
+ async list(s){return (await getDocs(query(C,where('status','==',s)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);},
+ async get(id){const d=await getDoc(doc(C,id));return d.exists()?{id,...d.data()}:null;},
+ async save(id,o){o.ts=Date.now();if(id){await setDoc(doc(C,id),o);return id;}return (await addDoc(C,o)).id;},
+ del:id=>deleteDoc(doc(C,id))
+};
+
+const $=id=>document.getElementById(id),f=$('f');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CERT='Old_MMR_Template.html';
+let curId=null,curSt=null,CL=[];
+const SC=['login','dash','reg','certs','pwd'];
+function go(s){SC.forEach(x=>$(x).hidden=x!==s);$('bar').hidden=s==='login';$('prog').hidden=s!=='reg';
+ if(s==='reg')tab('form');if(s==='certs')showCerts();if(s==='pwd'){$('pf').reset();$('pm').textContent='';}scrollTo(0,0);}
+
+/* ---------- form ---------- */
 const ADDR=[['HUSBAND PERMANENT ADDRESS','Husband permanent'],['HUSBAND PRESENT ADDRESS','Husband present'],['WIFE PERMANENT ADDRESS','Wife permanent'],['WIFE PRESENT ADDRESS','Wife present'],['WAKIL ADDRESS','Wakil'],['WITNESS 1 ADDRESS','Witness 1'],['WITNESS 2 ADDRESS','Witness 2']];
 const inp=(k,l)=>`<label>${l}<input name="${k}" required></label>`;
 function addr(k){const i=ADDR.findIndex(a=>a[0]===k);
- return `<label>${ADDR[i][1]} address<textarea name="${k}" rows="1" required></textarea></label><div class="same">`+
- ADDR.slice(0,i).map((a,j)=>`<label><input type="checkbox" data-t="${k}" data-s="${a[0]}">Same as ${a[1].toLowerCase()}</label>`).join('')+'</div>';}
-const set=(t,h)=>`<fieldset><legend>${t}</legend>${h}</fieldset>`;
+ return `<div class="full"><label>${ADDR[i][1]} address<textarea name="${k}" rows="1" required></textarea></label><div class="same">`+
+ ADDR.slice(0,i).map(a=>`<label><input type="checkbox" data-t="${k}" data-s="${a[0]}">Same as ${a[1].toLowerCase()}</label>`).join('')+'</div></div>';}
+const set=(t,h)=>`<details class="sec"><summary>${t}<span class="cnt"></span></summary><div class="fs">${h}</div></details>`;
 const person=(p,l)=>inp(p+' NAME',l+' name')+inp(p+" FATHER'S NAME","Father's name");
-const photo=(id,l)=>`<div class="photo"><label for="${id}">${l} photo (JPG, max 10 MB) <span class="opt">(Optional)</span></label><input type="file" accept="image/jpeg,.jpg,.jpeg" id="${id}"><div class="err" id="${id}-err"></div><div class="pv" id="${id}-pv" hidden><img alt="${l} photo preview"><div><button type="button" data-edit="${id}">Crop again</button><button type="button" data-del="${id}">Remove</button></div></div></div>`;
-const date=(k,l)=>`<div><label>${l}</label><div class="date"><input name="${k}" placeholder="DD/MM/YYYY" pattern="\\d{2}/\\d{2}/\\d{4}" inputmode="numeric" maxlength="10" required aria-label="${l}"><span class="cal">📅<input type="date" data-d="${k}" aria-label="${l} calendar"></span></div></div>`;
+const date=(k,l)=>`<label>${l}<div class="date"><input name="${k}" placeholder="DD/MM/YYYY" pattern="\\d{2}/\\d{2}/\\d{4}" inputmode="numeric" maxlength="10" required><span class="cal">📅<input type="date" data-d="${k}" aria-label="${l} calendar"></span></div></label>`;
 f.innerHTML=set('Registration Details',inp('MEMO NO','Memo no')+date('DATE OF REGISTRATION','Date of registration')+date('DATE OF MARRIAGE','Date of marriage'))
-+set('Bridegroom',person('HUSBAND','Husband')+addr(ADDR[0][0])+addr(ADDR[1][0])+photo('hp','Husband'))
-+set('Bride',person('WIFE','Wife')+addr(ADDR[2][0])+addr(ADDR[3][0])+photo('wp','Wife'))
++set('Bridegroom',person('HUSBAND','Husband')+addr(ADDR[0][0])+addr(ADDR[1][0]))
++set('Bride',person('WIFE','Wife')+addr(ADDR[2][0])+addr(ADDR[3][0]))
 +set('Wakil',person('WAKIL','Wakil')+addr(ADDR[4][0]))
 +set('Witness',[1,2].map(n=>`<div class="wit"><h3>Witness ${n}</h3>${person('WITNESS '+n,'Witness')+addr(ADDR[4+n][0])}</div>`).join(''))
-+set('Mohar Details','<div><label>Amount of mohar (Rs)<input name="AMOUNT OF MOHAR" inputmode="numeric" pattern="[1-9][0-9]{0,8}" maxlength="9" required></label><div id="words"></div></div><div class="dd"><div>Mohar paid or due</div><select name="MOHAR PAID OR DUE" required tabindex="-1" aria-hidden="true"><option value=""></option><option>PAID</option><option>DUE</option><option>PARTLY PAID</option></select><details><summary>Select</summary><div class="opts"><button type="button" data-v="PAID">PAID</button><button type="button" data-v="DUE">DUE</button><button type="button" data-v="PARTLY PAID">PARTLY PAID</button></div></details></div>')
-+'<button id="b">Create certificate</button><div id="msg" role="status"></div>';
++set('Mohar Details','<div><label>Amount of mohar (Rs)<input name="AMOUNT OF MOHAR" inputmode="numeric" pattern="[1-9][0-9]{0,8}" maxlength="9" required></label><div id="words"></div></div><div class="dd"><div>Mohar paid or due</div><select name="MOHAR PAID OR DUE" required tabindex="-1" aria-hidden="true"><option value=""></option><option>PAID</option><option>DUE</option><option>PARTLY PAID</option></select><details><summary>Select</summary><div class="opts"><button type="button" data-v="PAID">PAID</button><button type="button" data-v="DUE">DUE</button><button type="button" data-v="PARTLY PAID">PARTLY PAID</button></div></details></div>');
 
 const ONES=' ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN SEVENTEEN EIGHTEEN NINETEEN'.split(' ');
 const TENS='  TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY'.split(' ');
 const two=n=>n<20?ONES[n]:TENS[n/10|0]+(n%10?' '+ONES[n%10]:'');
-function words(n){const out=[];
- for(const [v,w] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[100,'HUNDRED']]){const q=Math.floor(n/v);if(q){out.push(words(q),w);n%=v;}}
- if(n){if(out.length)out.push('AND');out.push(two(n));}
- return out.join(' ');}
+function words(n){const o=[];for(const [v,w] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[100,'HUNDRED']]){const q=Math.floor(n/v);if(q){o.push(words(q),w);n%=v;}}
+ if(n){if(o.length)o.push('AND');o.push(two(n));}return o.join(' ');}
 const mohar=v=>/^[1-9]\d{0,8}$/.test(v)?`${v} (${words(+v)} RUPEES ONLY)`:'';
 
-// Show a tick option only after that address is filled in
 function sync(){
- ADDR.forEach(([k],i)=>{
-  const el=f.elements[k],seen=new Set();
-  ADDR.slice(0,i).forEach(([s,label],j)=>{
+ ADDR.forEach(([k],i)=>{const el=f.elements[k],seen=new Set();
+  ADDR.slice(0,i).forEach(([s,label])=>{
    const c=f.querySelector(`[data-t="${k}"][data-s="${s}"]`),v=f.elements[s].value.trim();
    if(!v)c.checked=false;
-   const show=c.checked||(v&&!seen.has(v));
-   if(v)seen.add(v);
-   c.parentNode.hidden=!show;
-   c.nextSibling.textContent=`Same as ${label.toLowerCase()} address`;
-  });
-  const c=f.querySelector(`[data-t="${k}"]:checked`);
-  el.readOnly=!!c;if(c)el.value=f.elements[c.dataset.s].value;
- });
+   const show=c.checked||(v&&!seen.has(v));if(v)seen.add(v);
+   c.parentNode.hidden=!show;c.nextSibling.textContent=`Same as ${label.toLowerCase()} address`;});
+  const c=f.querySelector(`[data-t="${k}"]:checked`);el.readOnly=!!c;if(c)el.value=f.elements[c.dataset.s].value;});
  paint();
 }
-// Grow boxes to fit, and change colour once filled
 function paint(){
- // overall progress: required questions answered
- const req=[...f.querySelectorAll('[name][required]')],n=req.filter(el=>el.value.trim()!==''&&(el.readOnly||el.checkValidity())).length;
- const pc=req.length?Math.floor(n*100/req.length):0,pg=document.getElementById('prog');
- pg.querySelector('i').style.width=pc+'%';pg.querySelector('b').textContent=pc+'%';pg.setAttribute('aria-valuenow',pc);
+ const req=[...f.querySelectorAll('[name][required]')],n=req.filter(e=>e.value.trim()!==''&&(e.readOnly||e.checkValidity())).length;
+ const pc=req.length?Math.floor(n*100/req.length):0;
+ $('prog').querySelector('i').style.width=pc+'%';$('prog').querySelector('b').textContent=pc+'%';
  f.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px';});
- f.querySelectorAll('input[name],textarea,select').forEach(el=>el.classList.toggle('done',!!(el.value.trim()!==''&&el.checkValidity()||el.readOnly&&el.value)));
+ ddShow();
+ f.querySelectorAll('details.sec').forEach(d=>{const q=[...d.querySelectorAll('[name][required]')],k=q.filter(e=>e.value.trim()!==''&&(e.readOnly||e.checkValidity())).length;d.querySelector('.cnt').textContent=(k===q.length?'✔ ':'')+k+'/'+q.length;d.classList.toggle('ok',k===q.length);});
+ f.querySelectorAll('input[name],textarea,select').forEach(e=>e.classList.toggle('done',!!(e.value.trim()!==''&&e.checkValidity()||e.readOnly&&e.value)));
 }
-addEventListener('resize',paint);document.fonts.ready.then(paint);
-sync();
-// Themed dropdown for Paid / Due
-const dd=f.querySelector('.dd'),sel=dd.querySelector('select'),det=dd.querySelector('details');
-const ddShow=()=>{det.firstElementChild.textContent=sel.value||'Select';det.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value));};
-det.addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;sel.value=v;det.open=false;ddShow();paint();});
-sel.addEventListener('invalid',()=>det.open=true);
-f.addEventListener('reset',()=>setTimeout(()=>{ddShow();paint();}));
-document.addEventListener('click',e=>{if(!dd.contains(e.target))det.open=false;});
-
-// Red star on every required question
-f.querySelectorAll('[name][required]').forEach(el=>{
- const star='<span class="req" aria-hidden="true">*</span>';
- const d=el.closest('.date'),dd=el.closest('.dd');
- if(d)d.previousElementSibling.insertAdjacentHTML('beforeend',star);
- else if(dd)dd.firstElementChild.insertAdjacentHTML('beforeend',star);
- else el.insertAdjacentHTML('beforebegin',star);
-});
-
-// Answers in capitals
-f.querySelectorAll('input[name],textarea').forEach(el=>el.setAttribute('autocapitalize','characters'));
+f.querySelectorAll('[name][required]').forEach(e=>{const s=document.createElement('span');s.className='req';s.textContent='*';(e.closest('.dd')?e.closest('.dd').firstElementChild:e.closest('label').firstChild).after(s);});
+f.querySelectorAll('input[name],textarea').forEach(e=>e.setAttribute('autocapitalize','characters'));
 f.addEventListener('change',e=>{const x=e.target;if(x.name){x.value=x.value.trim().toUpperCase();sync();}});
 f.addEventListener('input',e=>{const x=e.target;
  if(x.dataset.t&&x.checked)f.querySelectorAll(`[data-t="${x.dataset.t}"]`).forEach(c=>c.checked=c===x);
  if(x.dataset.t&&!x.checked)f.elements[x.dataset.t].value='';
  if(x.dataset.d&&x.value)f.elements[x.dataset.d].value=x.value.split('-').reverse().join('/');
  if(x.placeholder==='DD/MM/YYYY'){const n=x.value.replace(/\D/g,'').slice(0,8);x.value=[n.slice(0,2),n.slice(2,4),n.slice(4)].filter(Boolean).join('/');}
- sync();document.getElementById('words').textContent=mohar(f.elements['AMOUNT OF MOHAR'].value);});
+ sync();$('words').textContent=mohar(f.elements['AMOUNT OF MOHAR'].value);});
+addEventListener('resize',paint);document.fonts.ready.then(paint);
 
-// Photo: upload, free crop, preview
-const HANDLES=[['nw',0,0],['n',50,0],['ne',100,0],['e',100,50],['se',100,100],['s',50,100],['sw',0,100],['w',0,50]];
-document.body.insertAdjacentHTML('beforeend','<dialog id="dlg"><b>Crop photo</b><p style="margin:4px 0 10px;font-size:13px">Drag the dots to resize, drag inside to move</p><div id="wrap"><canvas id="cv"></canvas><div id="box">'+HANDLES.map(([d,x,y])=>`<i data-h="${d}" style="left:${x}%;top:${y}%;cursor:${d}-resize"></i>`).join('')+'</div></div><div class="act"><button type="button" id="rot">⟳ Rotate</button><button type="button" id="no">Cancel</button><button type="button" id="ok">OK</button></div></dialog>');
-const $=id=>document.getElementById(id),dlg=$('dlg'),cv=$('cv'),box=$('box');
-const PH={};let cur,src,r,drag;
-// photo frame on the certificate: 44.45 x 54.5 pt
-const RATIO=44.45/54.5;
-const full=c=>{let w=.9,h=w*c.width/RATIO/c.height;if(h>.9){h=.9;w=h*c.height*RATIO/c.width;}return {x:(1-w)/2,y:(1-h)/2,w,h};};
-const place=()=>Object.assign(box.style,{left:r.x*100+'%',top:r.y*100+'%',width:r.w*100+'%',height:r.h*100+'%'});
-function paintCrop(){cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);place();}
-function openCrop(id,p){cur=id;src=p.src;r={...p.r};paintCrop();dlg.showModal();}
-function load(id,file){
- const err=$(id+'-err');err.textContent='';
- if(!/\.jpe?g$/i.test(file.name)&&file.type!=='image/jpeg')return err.textContent='Please choose a JPG photo.';
- if(file.size>10*1024*1024)return err.textContent='Photo is larger than 10 MB.';
- const img=new Image(),url=URL.createObjectURL(file);
- img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement('canvas');
-  c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-  openCrop(id,{src:c,r:full(c)});};
- img.onerror=()=>{URL.revokeObjectURL(url);err.textContent='Could not read this photo.';};
- img.src=url;
-}
-function show(id){const pv=$(id+'-pv'),p=PH[id];pv.hidden=!p;if(p)pv.querySelector('img').src=p.data;}
-function drop(id){delete PH[id];$(id).value='';$(id+'-err').textContent='';show(id);}
-['hp','wp'].forEach(id=>$(id).addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(file)load(id,file);}));
-f.addEventListener('click',e=>{const d=e.target.dataset;if(d.edit)openCrop(d.edit,PH[d.edit]);if(d.del)drop(d.del);});
-box.onpointerdown=e=>{e.preventDefault();drag={h:e.target.dataset.h||'',px:e.clientX,py:e.clientY,s:{...r}};box.setPointerCapture(e.pointerId);};
-box.onpointermove=e=>{if(!drag)return;
- const dx=(e.clientX-drag.px)/cv.clientWidth,dy=(e.clientY-drag.py)/cv.clientHeight,{h,s}=drag;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),MIN=.12;
- let x1=s.x,y1=s.y,x2=s.x+s.w,y2=s.y+s.h;
- if(!h){x1=clamp(s.x+dx,0,1-s.w);y1=clamp(s.y+dy,0,1-s.h);x2=x1+s.w;y2=y1+s.h;}
- if(h.includes('w'))x1=clamp(x1+dx,0,x2-MIN);
- if(h.includes('e'))x2=clamp(x2+dx,x1+MIN,1);
- if(h.includes('n'))y1=clamp(y1+dy,0,y2-MIN);
- if(h.includes('s'))y2=clamp(y2+dy,y1+MIN,1);
- r={x:x1,y:y1,w:x2-x1,h:y2-y1};place();};
-box.onpointerup=box.onpointercancel=()=>drag=null;
-$('rot').onclick=()=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=src.height;c.height=src.width;g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(src,0,0);src=c;r=full(c);paintCrop();};
-$('ok').onclick=()=>{const w=r.w*src.width,h=r.h*src.height,o=document.createElement('canvas'),g=o.getContext('2d');
- o.width=489;o.height=600;g.fillStyle='#fff';g.fillRect(0,0,489,600);
- const k=Math.min(489/w,600/h);
- g.drawImage(src,r.x*src.width,r.y*src.height,w,h,(489-w*k)/2,(600-h*k)/2,w*k,h*k);
- PH[cur]={src,r,data:o.toDataURL('image/jpeg',.9)};show(cur);dlg.close();};
-$('no').onclick=()=>dlg.close();
+const dd=f.querySelector('.dd'),sel=dd.querySelector('select'),det=dd.querySelector('details');
+function ddShow(){det.firstElementChild.textContent=sel.value||'Select';det.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value));}
+det.addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;sel.value=v;det.open=false;sync();});
+sel.addEventListener('invalid',()=>det.open=true);
+document.addEventListener('click',e=>{if(!dd.contains(e.target))det.open=false;});
+f.addEventListener('toggle',e=>{if(e.target.open&&e.target.classList.contains('sec'))f.querySelectorAll('details.sec[open]').forEach(d=>{if(d!==e.target)d.open=false;});},true);
+function check(){const b=f.querySelector(':invalid');if(!b)return true;const d=b.closest('details.sec');if(d)d.open=true;f.reportValidity();return false;}
+const getForm=()=>{const o={};f.querySelectorAll('[name]').forEach(e=>o[e.name]=e.value.trim().toUpperCase());return o;};
+const tagsFrom=o=>({...o,'AMOUNT OF MOHAR':mohar(o['AMOUNT OF MOHAR'])});
+function setForm(o){f.reset();f.querySelectorAll('[name]').forEach(e=>e.value=o[e.name]||'');sync();$('words').textContent=mohar(f.elements['AMOUNT OF MOHAR'].value);}
+function resetForm(){setForm({});curId=curSt=null;$('note').textContent='';$('sv').hidden=false;$('msg').textContent='';}
+const say=h=>$('msg').innerHTML=h;
 
-f.addEventListener('submit',async e=>{e.preventDefault();
- const b=document.getElementById('b'),msg=document.getElementById('msg');b.disabled=true;msg.textContent='Creating certificate…';
- const fail=err=>{b.disabled=false;msg.textContent='Failed: '+err.message;};
+async function save(st){
+ const fv=getForm();
+ if(st==='submitted'&&!check())return say('<span class="err">Please fill all required (*) questions.</span>');
+ if(!Object.values(fv).some(Boolean))return say('<span class="err">Form is empty.</span>');
+ $('sv').disabled=$('sb').disabled=true;
  try{
-  const tags={};f.querySelectorAll('[name]').forEach(el=>tags[el.name]=el.value.trim().toUpperCase());
-  tags['AMOUNT OF MOHAR']=mohar(tags['AMOUNT OF MOHAR']);
-  const data={tags,husbandPhoto:PH.hp?PH.hp.data:'',wifePhoto:PH.wp?PH.wp.data:''};
-  if(!API_URL.startsWith('https://'))throw new Error('Backend link is not set yet.');
-  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-  const r=await res.json();
-  if(!r.ok)throw new Error(r.error);
-  f.reset();drop('hp');drop('wp');sync();document.getElementById('words').textContent='';b.disabled=false;
-  msg.innerHTML=`Certificate saved.<br><a href="${r.url}" target="_blank">Open slide</a><a href="${r.pdf}" target="_blank">PDF download</a>`;
- }catch(err){fail(err);}
+  const id=await DB.save(curId,{status:st,f:fv,tags:tagsFrom(fv),names:[fv['HUSBAND NAME'],fv['WIFE NAME']].filter(Boolean).join(' - ')});
+  resetForm();
+  say(st==='pending'?'Saved to Pending List ✔':`Certificate ready ✔ <a href="${CERT}?id=${id}" target="_blank">View Certificate</a>`);
+  count();
+ }catch(x){say('<span class="err">Failed: '+esc(x.message)+'</span>');}
+ $('sv').disabled=$('sb').disabled=false;
+}
+$('sv').onclick=()=>save('pending');
+$('sb').onclick=()=>save(curSt==='submitted'?'submitted':'submitted');
+$('clr').onclick=()=>{if(confirm('Clear the whole form?'))resetForm();};
+
+/* ---------- lists ---------- */
+const count=async()=>{try{$('pc').textContent=(await DB.list('pending')).length;}catch(x){}};
+async function tab(t){
+ $('pend').hidden=t!=='pend';$('fw').hidden=t==='pend';
+ $('tf').classList.toggle('on',t!=='pend');$('tp').classList.toggle('on',t==='pend');
+ try{const l=await DB.list('pending');$('pc').textContent=l.length;
+  if(t==='pend')$('pend').innerHTML=l.length?l.map(r=>`<div class="item"><div><b>${esc(r.names||'(No name yet)')}</b><small>Memo: ${esc(r.f['MEMO NO']||'-')} · Saved ${new Date(r.ts).toLocaleString()}</small></div><div class="act"><button data-a="open" data-id="${r.id}">Continue</button><button class="red" data-a="del" data-id="${r.id}">Delete</button></div></div>`).join(''):'<p class="empty">No pending forms.</p>';
+ }catch(x){say('<span class="err">'+esc(x.message)+'</span>');}
+}
+async function showCerts(){try{CL=await DB.list('submitted');}catch(x){$('cl').innerHTML='<p class="err">'+esc(x.message)+'</p>';return;}drawCerts();}
+function drawCerts(){const q=$('q').value.trim().toUpperCase();
+ const w=q.split(/\s+/).filter(Boolean),l=CL.filter(r=>{const n=((r.f['HUSBAND NAME']||'')+' '+(r.f['WIFE NAME']||'')).toUpperCase();return w.every(x=>n.includes(x));});
+ $('cl').innerHTML=l.length?l.map(r=>`<div class="item"><div><b>${esc(r.names)}</b><small>Memo: ${esc(r.f['MEMO NO']||'-')} · Reg: ${esc(r.f['DATE OF REGISTRATION']||'-')}</small></div><div class="dots"><button data-a="menu" aria-label="Options">⋮</button><div class="menu" hidden><button data-a="view" data-id="${r.id}">👁 View</button><button data-a="open" data-id="${r.id}">✏️ Edit</button><button class="red" data-a="del" data-id="${r.id}">🗑 Delete</button></div></div></div>`).join(''):'<p class="empty">No certificates found.</p>';}
+$('q').oninput=drawCerts;
+
+async function openRec(id){
+ const r=await DB.get(id);if(!r)return alert('Not found');
+ go('reg');setForm(r.f);curId=id;curSt=r.status;
+ $('note').textContent=r.status==='submitted'?'✏️ Editing certificate: '+r.names:'Continuing saved form';
+ $('sv').hidden=r.status==='submitted';
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');
+ document.querySelectorAll('.menu').forEach(m=>{if(m.previousElementSibling!==b)m.hidden=true;});
+ if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(b.dataset.go)go(b.dataset.go);
+ else if(a==='new'){resetForm();go('reg');}
+ else if(a==='tf')tab('form');else if(a==='tp')tab('pend');
+ else if(a==='menu')b.nextElementSibling.hidden=!b.nextElementSibling.hidden;
+ else if(a==='view')window.open(CERT+'?id='+id,'_blank');
+ else if(a==='open')openRec(id);
+ else if(a==='del'&&confirm('Delete permanently? This cannot be undone.')){
+  try{await DB.del(id);}catch(x){return alert(x.message);}
+  $('certs').hidden?tab('pend'):showCerts();}
 });
+
+/* ---------- login ---------- */
+$('lf').onsubmit=async e=>{e.preventDefault();lm('');
+ try{await DB.login($('em').value.trim(),$('pw').value);$('pw').value='';go('dash');}
+ catch(x){lm('Login failed: '+AE(x));}};
+const lm=(t,ok)=>{$('le').style.color=ok?'#1f7a3d':'';$('le').textContent=t;};
+const AE=x=>({'auth/invalid-credential':'wrong password','auth/wrong-password':'wrong password','auth/weak-password':'new password must be at least 6 characters','auth/invalid-email':'invalid email','auth/too-many-requests':'too many attempts, try again later','auth/requires-recent-login':'please logout, login again and retry'}[x.code]||x.code||x.message);
+$('fp').onclick=async e=>{e.preventDefault();const m=$('em').value.trim();
+ if(!m)return lm('Type your email in the Email ID box first, then tap Forgot password.');
+ try{await DB.reset(m);lm('Password reset link sent. Check your email inbox (and Spam folder).',true);}catch(x){lm('Could not send: '+AE(x));}};
+$('pf').onsubmit=async e=>{e.preventDefault();const pm=$('pm');pm.style.color='#a11';
+ if($('p1').value!==$('p2').value)return pm.textContent='New passwords do not match.';
+ if($('p1').value===$('p0').value)return pm.textContent='New password must be different.';
+ try{await DB.changePw($('p0').value,$('p1').value);$('pf').reset();pm.style.color='#1f7a3d';pm.textContent='Password changed ✔';}
+ catch(x){pm.textContent='Failed: '+AE(x);}};
+$('lo').onclick=async()=>{await DB.logout();go('login');};
+sync();
+DB.onAuth(ok=>go(ok?'dash':'login'));
 </script></body></html>
