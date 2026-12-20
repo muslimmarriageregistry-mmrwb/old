@@ -105,7 +105,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,collection,doc,addDoc,setDoc,getDoc,getDocs,deleteDoc,query,where} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 // ====== FIREBASE CONFIG: Firebase Console > Project settings > Your apps > Web app, copy values here ======
-const cfg={apiKey:'AIzaSyCldX0017aLRSXcopu-vGOY3WvDm3LHAIY',authDomain:'mmrwb-610a9.firebaseapp.com',projectId:'mmrwb-610a9',storageBucket:'mmrwb-610a9.firebasestorage.app',messagingSenderId:'1099435650941',appId:'1:1099435650941:web:133f323b3200b66ac46614'};
+const cfg={apiKey:'AIzaSyAmTexyV1ODEKPTqqvfoqLlkaCgluInRPo',authDomain:'mmrold-4e456.firebaseapp.com',projectId:'mmrold-4e456',storageBucket:'mmrold-4e456.firebasestorage.app',messagingSenderId:'343880805409',appId:'1:343880805409:web:faaa80e48a31fed7670760'};
 const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app),C=collection(fs,'marriages');
 const DB={
  login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
@@ -128,7 +128,7 @@ function go(s){SC.forEach(x=>$(x).hidden=x!==s);$('bar').hidden=s==='login';$('p
  if(s==='reg')tab('form');if(s==='certs')showCerts();if(s==='pwd'){$('pf').reset();$('pm').textContent='';}scrollTo(0,0);}
 
 /* ---------- form ---------- */
-const ADDR=[['HUSBAND PERMANENT ADDRESS','Husband permanent'],['HUSBAND PRESENT ADDRESS','Husband present'],['WIFE PERMANENT ADDRESS','Wife permanent'],['WIFE PRESENT ADDRESS','Wife present'],['WAKIL ADDRESS','Wakil'],['WITNESS 1 ADDRESS','Witness 1'],['WITNESS 2 ADDRESS','Witness 2']];
+const ADDR=[['HUSBAND PRESENT ADDRESS','Husband present'],['HUSBAND PERMANENT ADDRESS','Husband permanent'],['WIFE PRESENT ADDRESS','Wife present'],['WIFE PERMANENT ADDRESS','Wife permanent'],['WAKIL ADDRESS','Wakil'],['WITNESS 1 ADDRESS','Witness 1'],['WITNESS 2 ADDRESS','Witness 2']];
 const inp=(k,l)=>`<label>${l}<input name="${k}" required></label>`;
 function addr(k){const i=ADDR.findIndex(a=>a[0]===k);
  return `<div class="full"><label>${ADDR[i][1]} address<textarea name="${k}" rows="1" required></textarea></label><div class="same">`+
