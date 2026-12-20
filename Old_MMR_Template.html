@@ -13,8 +13,6 @@ body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#1
 .toolbar{display:flex;flex-wrap:nowrap;justify-content:center;gap:12px}
 .toolbar button{padding:14px 18px;font-size:19px;font-weight:bold;cursor:pointer;border-radius:10px;border:0;color:#fff;white-space:nowrap}
 .toolbar .b-print{background:#14185a}
-.toolbar .b-down{background:#0f4c3a}
-.toolbar button:disabled{opacity:.6}
 .page{width:297mm;height:210mm;margin:0 auto 20px;background:#fff;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* outer maroon line + green floral band + inner maroon line */
 .frame{position:absolute;inset:2.5mm;border:1.2mm solid #a3123a;padding:1.8mm;background:#fff}
@@ -86,24 +84,7 @@ body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#1
 <div class="row" style="margin-top:4px">I wish them happy and prosperius Conjugal Life.</div></div>
 <div class="sig">Signature of M.M. Registrar &amp; Kazi<br>Date<span class="line"></span></div></div>
 </div></div></div></div>
-<div class="toolbar"><button id="pbtn" class="b-print" onclick="window.print()">🖨 Print</button><button id="dbtn" class="b-down" onclick="downloadPDF()">⬇ Download PDF</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-async function downloadPDF(){
- var b=document.getElementById('dbtn'),t=b.textContent,pg=document.querySelector('.page'),z=pg.style.zoom,m=pg.style.margin;
- b.disabled=true;b.textContent='Preparing PDF...';
- try{
-  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  pg.style.zoom=1;pg.style.margin='0';
-  var c=await html2canvas(pg,{scale:2.5,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:-window.scrollY,windowWidth:1300});
-  var pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-  pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',0,0,297,210);
-  pdf.save((document.title||'Certificate of Marriage').replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf');
- }catch(e){alert('PDF download failed: '+e.message);}
- pg.style.zoom=z;pg.style.margin=m;b.disabled=false;b.textContent=t;
-}
-</script>
+<div class="toolbar"><button id="pbtn" class="b-print" onclick="window.print()">🖨 Print</button></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
