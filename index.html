@@ -66,7 +66,12 @@ label{display:block;margin:8px 0 3px}
 }
 @media (min-width:1100px){main{max-width:1200px}}
 @media (max-width:420px){button{font-size:15px;padding:9px 12px}.tabs button,.acts button{flex:1 1 40%}.sec>summary{font-size:17px}}
+#spin{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
+#spin.on{display:flex}
+#spin i{width:54px;height:54px;border-radius:50%;border:6px solid #c9a24b55;border-top-color:#0f4c3a;animation:spinr .8s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
 </style></head><body>
+<div id="spin" aria-hidden="true"><i></i></div>
 <header><div id="bar" hidden><button id="lo">Logout</button></div><div class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><h1>Muslim Marriage Registration</h1><p>Registrar : Sekh Sirajul Islam</p>
 <div id="prog" hidden><i></i><b>0%</b></div></header>
 <main>
@@ -118,6 +123,11 @@ const DB={
  async save(id,o){o.ts=Date.now();if(id){await setDoc(doc(C,id),o);return id;}return (await addDoc(C,o)).id;},
  del:id=>deleteDoc(doc(C,id))
 };
+
+// ===== Loading spinner: shows in the centre while any database / login call is running =====
+let busy=0;const spin=document.getElementById('spin');
+for(const k of Object.keys(DB)){if(k==='onAuth')continue;const fn=DB[k];
+ DB[k]=async(...a)=>{busy++;spin.classList.add('on');try{return await fn(...a);}finally{if(--busy<=0){busy=0;spin.classList.remove('on');}}};}
 
 const $=id=>document.getElementById(id),f=$('f');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
