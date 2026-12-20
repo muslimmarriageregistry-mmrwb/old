@@ -9,8 +9,12 @@
 @page{size:A4 landscape;margin:0}
 *{box-sizing:border-box}
 body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#14185a}
-.toolbar{text-align:center;padding:10px}
-.toolbar button{padding:8px 22px;font-size:15px;cursor:pointer}
+.toolbar{text-align:center;padding:14px 12px 30px}
+.toolbar{display:flex;flex-wrap:nowrap;justify-content:center;gap:12px}
+.toolbar button{padding:14px 18px;font-size:19px;font-weight:bold;cursor:pointer;border-radius:10px;border:0;color:#fff;white-space:nowrap}
+.toolbar .b-print{background:#14185a}
+.toolbar .b-down{background:#0f4c3a}
+.toolbar button:disabled{opacity:.6}
 .page{width:297mm;height:210mm;margin:0 auto 20px;background:#fff;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* outer maroon line + green floral band + inner maroon line */
 .frame{position:absolute;inset:2.5mm;border:1.2mm solid #a3123a;padding:1.8mm;background:#fff}
@@ -28,7 +32,7 @@ body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#1
 .h3{font:bold 21px Arial,sans-serif;color:#1b7a1b}
 .h4{font:bold 16.5px Arial,sans-serif;color:#14185a}
 .intro{font:italic 500 19px Kalam,Lora,Georgia,serif;color:#c8102e;margin:6px 0 12px;line-height:1.35}
-.row{display:flex;align-items:baseline;margin:7px 0;font-size:17.5px;font-weight:bold;position:relative;white-space:nowrap}
+.row{display:flex;align-items:baseline;margin:6px 0;font-size:17.5px;font-weight:bold;position:relative;white-space:nowrap}
 .row .lb{flex:none}
 .row .v{flex:1;border-bottom:1.5px solid #14185a;margin-left:8px;font-size:13px;color:#555;padding-bottom:1px;white-space:normal}
 .row.nl .v{border:0}
@@ -38,15 +42,16 @@ body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#1
 .wl{display:inline-block;width:64mm;flex:none}
 .sm{font-size:12.5px;color:#555;font-weight:bold;margin-left:8px;white-space:normal}
 .sm .blue{font-size:12.5px}
-.sig{position:absolute;right:14mm;bottom:14mm;text-align:center;color:#1b7a1b;font-weight:bold;font-size:17px;line-height:1.5}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.sig{flex:none;text-align:center;color:#1b7a1b;font-weight:bold;font-size:17px;line-height:1.5;padding-right:6mm;margin-bottom:2px}
 .sig .line{display:inline-block;width:32mm;border-bottom:1.5px solid #14185a;margin-left:8px}
-.dates{width:112mm}
+.dates .row{display:block}
+.dates .row .v{display:inline-block;flex:none;margin-left:8px;padding:0 3px 1px}
 @media print{body{background:#fff}.toolbar{display:none}.page{margin:0}}
 @media print{.page{zoom:1!important}}
 </style>
 </head>
 <body>
-<div class="toolbar"><button onclick="window.print()">Print / Save PDF</button></div>
 <div class="page"><div class="frame"><div class="band"><div class="inner">
 
 <div class="memo"><b>Memo No:-</b><span>&lt;&lt;MEMO NO&gt;&gt;</span></div>
@@ -74,13 +79,31 @@ body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;color:#1
 <div class="row">Consideration :- No Consideration / The husband will pay Rs<span class="v"></span>&nbsp;only.</div>
 <div class="row" style="padding-left:20mm">by cash to the divorcee along with other claims. Under Muhamedan law, if the husband divorces the wife in future.</div>
 
-<div class="dates">
+<div class="foot"><div class="left"><div class="dates">
 <div class="row"><span class="lb">Date of Marriage</span><span class="v">&lt;&lt;DATE OF MARRIAGE&gt;&gt;</span></div>
 <div class="row"><span class="lb">Date of Registration</span><span class="v">&lt;&lt;DATE OF REGISTRATION&gt;&gt;</span></div>
 </div>
-<div class="row" style="margin-top:4px">I wish them happy and prosperius Conjugal Life.</div>
-<div class="sig">Signature of M.M. Registrar &amp; Kazi<br>Date<span class="line"></span></div>
+<div class="row" style="margin-top:4px">I wish them happy and prosperius Conjugal Life.</div></div>
+<div class="sig">Signature of M.M. Registrar &amp; Kazi<br>Date<span class="line"></span></div></div>
 </div></div></div></div>
+<div class="toolbar"><button id="pbtn" class="b-print" onclick="window.print()">🖨 Print</button><button id="dbtn" class="b-down" onclick="downloadPDF()">⬇ Download PDF</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+async function downloadPDF(){
+ var b=document.getElementById('dbtn'),t=b.textContent,pg=document.querySelector('.page'),z=pg.style.zoom,m=pg.style.margin;
+ b.disabled=true;b.textContent='Preparing PDF...';
+ try{
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  pg.style.zoom=1;pg.style.margin='0';
+  var c=await html2canvas(pg,{scale:2.5,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:-window.scrollY,windowWidth:1300});
+  var pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',0,0,297,210);
+  pdf.save((document.title||'Certificate of Marriage').replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf');
+ }catch(e){alert('PDF download failed: '+e.message);}
+ pg.style.zoom=z;pg.style.margin=m;b.disabled=false;b.textContent=t;
+}
+</script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
